@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+  
+  body {
+    @apply bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply backdrop-blur-xl bg-white/5 border border-white/10;
+  }
+  
+  .text-gradient-magenta {
+    @apply bg-gradient-to-r from-magenta-400 to-magenta-600 bg-clip-text text-transparent;
+  }
+  
+  .text-gradient-blue {
+    @apply bg-gradient-to-r from-coolblue-400 to-coolblue-600 bg-clip-text text-transparent;
+  }
+  
+  .layer-shadow {
+    box-shadow: 0 20px 60px -15px rgba(217, 70, 239, 0.3),
+                0 10px 30px -10px rgba(6, 182, 212, 0.2);
+  }
+  
+  /* Scroll snap container for deck slides */
+  .deck-container {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    overflow-y: scroll;
+    height: 100vh;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  
+  .deck-container::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Individual deck slide */
+  .deck-slide {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    min-height: 100vh;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* Ensure content is visible by default */
+  .slide-header,
+  .slide-components,
+  .slide-components > * {
+    opacity: 1 !important;
+  }
+  
+  /* Fade-in animation */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-fadeIn {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+}
+
